@@ -1,0 +1,423 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="FitnessDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Antrenorler">
+          <Key>
+            <PropertyRef Name="AntrenorID" />
+          </Key>
+          <Property Name="AntrenorID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AntrenorAdi" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="AntrenorSoyadi" Type="varchar" MaxLength="50" />
+          <Property Name="AntrenorYas" Type="int" />
+          <Property Name="SalonID" Type="int" />
+        </EntityType>
+        <EntityType Name="Paketler">
+          <Key>
+            <PropertyRef Name="PaketID" />
+          </Key>
+          <Property Name="PaketID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PaketAdi" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="PaketFiyati" Type="int" />
+          <Property Name="AntrenorID" Type="int" />
+          <Property Name="UyeID" Type="int" />
+        </EntityType>
+        <EntityType Name="Salonlar">
+          <Key>
+            <PropertyRef Name="SalonID" />
+          </Key>
+          <Property Name="SalonID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SalonAdi" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SalonAdresi" Type="varchar" MaxLength="100" />
+          <Property Name="SalonTel" Type="varchar" MaxLength="20" />
+          <Property Name="SalonFiyat" Type="int" />
+        </EntityType>
+        <EntityType Name="Supplementler">
+          <Key>
+            <PropertyRef Name="SupplementID" />
+          </Key>
+          <Property Name="SupplementID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SupplementAdi" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="SupplementFiyati" Type="int" />
+          <Property Name="SupplementStok" Type="int" />
+          <Property Name="SalonID" Type="int" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Uyeler">
+          <Key>
+            <PropertyRef Name="UyeID" />
+          </Key>
+          <Property Name="UyeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UyeAdi" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="UyeSoyadi" Type="varchar" MaxLength="250" />
+          <Property Name="UyeKullaniciAdi" Type="varchar" MaxLength="50" />
+          <Property Name="UyeSifre" Type="varchar" MaxLength="50" />
+          <Property Name="UyeBoy" Type="int" />
+          <Property Name="UyeKilo" Type="int" />
+          <Property Name="SalonID" Type="int" />
+        </EntityType>
+        <Association Name="FK_Antrenorler_Salonlar">
+          <End Role="Salonlar" Type="Self.Salonlar" Multiplicity="0..1" />
+          <End Role="Antrenorler" Type="Self.Antrenorler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Salonlar">
+              <PropertyRef Name="SalonID" />
+            </Principal>
+            <Dependent Role="Antrenorler">
+              <PropertyRef Name="SalonID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Paketler_Antrenorler">
+          <End Role="Antrenorler" Type="Self.Antrenorler" Multiplicity="0..1" />
+          <End Role="Paketler" Type="Self.Paketler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Antrenorler">
+              <PropertyRef Name="AntrenorID" />
+            </Principal>
+            <Dependent Role="Paketler">
+              <PropertyRef Name="AntrenorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Paketler_Uyeler">
+          <End Role="Uyeler" Type="Self.Uyeler" Multiplicity="0..1" />
+          <End Role="Paketler" Type="Self.Paketler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Uyeler">
+              <PropertyRef Name="UyeID" />
+            </Principal>
+            <Dependent Role="Paketler">
+              <PropertyRef Name="UyeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Supplementler_Salonlar">
+          <End Role="Salonlar" Type="Self.Salonlar" Multiplicity="0..1" />
+          <End Role="Supplementler" Type="Self.Supplementler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Salonlar">
+              <PropertyRef Name="SalonID" />
+            </Principal>
+            <Dependent Role="Supplementler">
+              <PropertyRef Name="SalonID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Uyeler_Salonlar">
+          <End Role="Salonlar" Type="Self.Salonlar" Multiplicity="0..1" />
+          <End Role="Uyeler" Type="Self.Uyeler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Salonlar">
+              <PropertyRef Name="SalonID" />
+            </Principal>
+            <Dependent Role="Uyeler">
+              <PropertyRef Name="SalonID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="FitnessDBModelStoreContainer">
+          <EntitySet Name="Antrenorler" EntityType="Self.Antrenorler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Paketler" EntityType="Self.Paketler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Salonlar" EntityType="Self.Salonlar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Supplementler" EntityType="Self.Supplementler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Uyeler" EntityType="Self.Uyeler" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Antrenorler_Salonlar" Association="Self.FK_Antrenorler_Salonlar">
+            <End Role="Salonlar" EntitySet="Salonlar" />
+            <End Role="Antrenorler" EntitySet="Antrenorler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Paketler_Antrenorler" Association="Self.FK_Paketler_Antrenorler">
+            <End Role="Antrenorler" EntitySet="Antrenorler" />
+            <End Role="Paketler" EntitySet="Paketler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Paketler_Uyeler" Association="Self.FK_Paketler_Uyeler">
+            <End Role="Uyeler" EntitySet="Uyeler" />
+            <End Role="Paketler" EntitySet="Paketler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Supplementler_Salonlar" Association="Self.FK_Supplementler_Salonlar">
+            <End Role="Salonlar" EntitySet="Salonlar" />
+            <End Role="Supplementler" EntitySet="Supplementler" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Uyeler_Salonlar" Association="Self.FK_Uyeler_Salonlar">
+            <End Role="Salonlar" EntitySet="Salonlar" />
+            <End Role="Uyeler" EntitySet="Uyeler" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="FitnessDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Antrenorler">
+          <Key>
+            <PropertyRef Name="AntrenorID" />
+          </Key>
+          <Property Name="AntrenorID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AntrenorAdi" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AntrenorSoyadi" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AntrenorYas" Type="Int32" />
+          <Property Name="SalonID" Type="Int32" />
+          <NavigationProperty Name="Salonlar" Relationship="Self.FK_Antrenorler_Salonlar" FromRole="Antrenorler" ToRole="Salonlar" />
+          <NavigationProperty Name="Paketlers" Relationship="Self.FK_Paketler_Antrenorler" FromRole="Antrenorler" ToRole="Paketler" />
+        </EntityType>
+        <EntityType Name="Paketler">
+          <Key>
+            <PropertyRef Name="PaketID" />
+          </Key>
+          <Property Name="PaketID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PaketAdi" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PaketFiyati" Type="Int32" />
+          <Property Name="AntrenorID" Type="Int32" />
+          <Property Name="UyeID" Type="Int32" />
+          <NavigationProperty Name="Antrenorler" Relationship="Self.FK_Paketler_Antrenorler" FromRole="Paketler" ToRole="Antrenorler" />
+          <NavigationProperty Name="Uyeler" Relationship="Self.FK_Paketler_Uyeler" FromRole="Paketler" ToRole="Uyeler" />
+        </EntityType>
+        <EntityType Name="Salonlar">
+          <Key>
+            <PropertyRef Name="SalonID" />
+          </Key>
+          <Property Name="SalonID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SalonAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SalonAdresi" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SalonTel" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="SalonFiyat" Type="Int32" />
+          <NavigationProperty Name="Antrenorlers" Relationship="Self.FK_Antrenorler_Salonlar" FromRole="Salonlar" ToRole="Antrenorler" />
+          <NavigationProperty Name="Supplementlers" Relationship="Self.FK_Supplementler_Salonlar" FromRole="Salonlar" ToRole="Supplementler" />
+          <NavigationProperty Name="Uyelers" Relationship="Self.FK_Uyeler_Salonlar" FromRole="Salonlar" ToRole="Uyeler" />
+        </EntityType>
+        <EntityType Name="Supplementler">
+          <Key>
+            <PropertyRef Name="SupplementID" />
+          </Key>
+          <Property Name="SupplementID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SupplementAdi" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SupplementFiyati" Type="Int32" />
+          <Property Name="SupplementStok" Type="Int32" />
+          <Property Name="SalonID" Type="Int32" />
+          <NavigationProperty Name="Salonlar" Relationship="Self.FK_Supplementler_Salonlar" FromRole="Supplementler" ToRole="Salonlar" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Uyeler">
+          <Key>
+            <PropertyRef Name="UyeID" />
+          </Key>
+          <Property Name="UyeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UyeAdi" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UyeSoyadi" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="UyeKullaniciAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UyeSifre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UyeBoy" Type="Int32" />
+          <Property Name="UyeKilo" Type="Int32" />
+          <Property Name="SalonID" Type="Int32" />
+          <NavigationProperty Name="Paketlers" Relationship="Self.FK_Paketler_Uyeler" FromRole="Uyeler" ToRole="Paketler" />
+          <NavigationProperty Name="Salonlar" Relationship="Self.FK_Uyeler_Salonlar" FromRole="Uyeler" ToRole="Salonlar" />
+        </EntityType>
+        <Association Name="FK_Antrenorler_Salonlar">
+          <End Role="Salonlar" Type="Self.Salonlar" Multiplicity="0..1" />
+          <End Role="Antrenorler" Type="Self.Antrenorler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Salonlar">
+              <PropertyRef Name="SalonID" />
+            </Principal>
+            <Dependent Role="Antrenorler">
+              <PropertyRef Name="SalonID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Paketler_Antrenorler">
+          <End Role="Antrenorler" Type="Self.Antrenorler" Multiplicity="0..1" />
+          <End Role="Paketler" Type="Self.Paketler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Antrenorler">
+              <PropertyRef Name="AntrenorID" />
+            </Principal>
+            <Dependent Role="Paketler">
+              <PropertyRef Name="AntrenorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Paketler_Uyeler">
+          <End Role="Uyeler" Type="Self.Uyeler" Multiplicity="0..1" />
+          <End Role="Paketler" Type="Self.Paketler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Uyeler">
+              <PropertyRef Name="UyeID" />
+            </Principal>
+            <Dependent Role="Paketler">
+              <PropertyRef Name="UyeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Supplementler_Salonlar">
+          <End Role="Salonlar" Type="Self.Salonlar" Multiplicity="0..1" />
+          <End Role="Supplementler" Type="Self.Supplementler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Salonlar">
+              <PropertyRef Name="SalonID" />
+            </Principal>
+            <Dependent Role="Supplementler">
+              <PropertyRef Name="SalonID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Uyeler_Salonlar">
+          <End Role="Salonlar" Type="Self.Salonlar" Multiplicity="0..1" />
+          <End Role="Uyeler" Type="Self.Uyeler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Salonlar">
+              <PropertyRef Name="SalonID" />
+            </Principal>
+            <Dependent Role="Uyeler">
+              <PropertyRef Name="SalonID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="FitnessDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Antrenorlers" EntityType="Self.Antrenorler" />
+          <EntitySet Name="Paketlers" EntityType="Self.Paketler" />
+          <EntitySet Name="Salonlars" EntityType="Self.Salonlar" />
+          <EntitySet Name="Supplementlers" EntityType="Self.Supplementler" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+          <EntitySet Name="Uyelers" EntityType="Self.Uyeler" />
+          <AssociationSet Name="FK_Antrenorler_Salonlar" Association="Self.FK_Antrenorler_Salonlar">
+            <End Role="Salonlar" EntitySet="Salonlars" />
+            <End Role="Antrenorler" EntitySet="Antrenorlers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Paketler_Antrenorler" Association="Self.FK_Paketler_Antrenorler">
+            <End Role="Antrenorler" EntitySet="Antrenorlers" />
+            <End Role="Paketler" EntitySet="Paketlers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Paketler_Uyeler" Association="Self.FK_Paketler_Uyeler">
+            <End Role="Uyeler" EntitySet="Uyelers" />
+            <End Role="Paketler" EntitySet="Paketlers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Supplementler_Salonlar" Association="Self.FK_Supplementler_Salonlar">
+            <End Role="Salonlar" EntitySet="Salonlars" />
+            <End Role="Supplementler" EntitySet="Supplementlers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Uyeler_Salonlar" Association="Self.FK_Uyeler_Salonlar">
+            <End Role="Salonlar" EntitySet="Salonlars" />
+            <End Role="Uyeler" EntitySet="Uyelers" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="FitnessDBModelStoreContainer" CdmEntityContainer="FitnessDBEntities">
+          <EntitySetMapping Name="Antrenorlers">
+            <EntityTypeMapping TypeName="FitnessDBModel.Antrenorler">
+              <MappingFragment StoreEntitySet="Antrenorler">
+                <ScalarProperty Name="AntrenorID" ColumnName="AntrenorID" />
+                <ScalarProperty Name="AntrenorAdi" ColumnName="AntrenorAdi" />
+                <ScalarProperty Name="AntrenorSoyadi" ColumnName="AntrenorSoyadi" />
+                <ScalarProperty Name="AntrenorYas" ColumnName="AntrenorYas" />
+                <ScalarProperty Name="SalonID" ColumnName="SalonID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Paketlers">
+            <EntityTypeMapping TypeName="FitnessDBModel.Paketler">
+              <MappingFragment StoreEntitySet="Paketler">
+                <ScalarProperty Name="PaketID" ColumnName="PaketID" />
+                <ScalarProperty Name="PaketAdi" ColumnName="PaketAdi" />
+                <ScalarProperty Name="PaketFiyati" ColumnName="PaketFiyati" />
+                <ScalarProperty Name="AntrenorID" ColumnName="AntrenorID" />
+                <ScalarProperty Name="UyeID" ColumnName="UyeID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Salonlars">
+            <EntityTypeMapping TypeName="FitnessDBModel.Salonlar">
+              <MappingFragment StoreEntitySet="Salonlar">
+                <ScalarProperty Name="SalonID" ColumnName="SalonID" />
+                <ScalarProperty Name="SalonAdi" ColumnName="SalonAdi" />
+                <ScalarProperty Name="SalonAdresi" ColumnName="SalonAdresi" />
+                <ScalarProperty Name="SalonTel" ColumnName="SalonTel" />
+                <ScalarProperty Name="SalonFiyat" ColumnName="SalonFiyat" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Supplementlers">
+            <EntityTypeMapping TypeName="FitnessDBModel.Supplementler">
+              <MappingFragment StoreEntitySet="Supplementler">
+                <ScalarProperty Name="SupplementID" ColumnName="SupplementID" />
+                <ScalarProperty Name="SupplementAdi" ColumnName="SupplementAdi" />
+                <ScalarProperty Name="SupplementFiyati" ColumnName="SupplementFiyati" />
+                <ScalarProperty Name="SupplementStok" ColumnName="SupplementStok" />
+                <ScalarProperty Name="SalonID" ColumnName="SalonID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="FitnessDBModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Uyelers">
+            <EntityTypeMapping TypeName="FitnessDBModel.Uyeler">
+              <MappingFragment StoreEntitySet="Uyeler">
+                <ScalarProperty Name="UyeID" ColumnName="UyeID" />
+                <ScalarProperty Name="UyeAdi" ColumnName="UyeAdi" />
+                <ScalarProperty Name="UyeSoyadi" ColumnName="UyeSoyadi" />
+                <ScalarProperty Name="UyeKullaniciAdi" ColumnName="UyeKullaniciAdi" />
+                <ScalarProperty Name="UyeSifre" ColumnName="UyeSifre" />
+                <ScalarProperty Name="UyeBoy" ColumnName="UyeBoy" />
+                <ScalarProperty Name="UyeKilo" ColumnName="UyeKilo" />
+                <ScalarProperty Name="SalonID" ColumnName="SalonID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
